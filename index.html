@@ -7,10 +7,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="./">Free GIF Maker</a><nav><a href="#help">How to use</a></nav></header>
-<main>
+<header><a href="./">🎞️ Free GIF Maker</a><nav><a href="#help">How it works</a> <a href="#faq">FAQ</a></nav></header>
+<div class="hero">
 <h1>Turn Your Videos into GIFs – 100% Free.</h1>
-<p>No sign-up. Your video stays on your device.</p>
+<p>No sign-up. No watermark. Your video stays on your phone.</p>
+<div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<main>
 <section id="pick">
   <div id="drop">
     <p>Drag and drop a video here</p>
@@ -49,11 +52,22 @@
   <button id="again" type="button">Convert Another Video</button>
 </section>
 <section id="help">
-  <h2>How to use</h2>
-  <ol><li>Choose a video or load a direct video URL.</li><li>Pick the part you want and adjust size and quality.</li><li>Tap Convert to GIF, then download it.</li></ol>
-  <p>Short clips, smaller widths and fewer frames make smaller files and use less memory. The first conversion downloads the converter (about 31 MB).</p>
+  <h2>Three taps to your GIF</h2>
+  <ol class="cards"><li><b>Add a video</b>Pick one from your phone or computer.</li><li><b>Trim and adjust</b>Choose the best moment, size and speed.</li><li><b>Download</b>Save your GIF and share it anywhere.</li></ol>
+</section>
+<section>
+  <h2>Why you’ll like it</h2>
+  <ul class="cards"><li><b>🔒 Private</b>Videos are converted on your device and never uploaded.</li><li><b>💸 Free</b>No account, payment or watermark.</li><li><b>🎯 Your choice</b>5 to 20 frames per second, three quality levels, loop or play once.</li><li><b>📱 Made for phones</b>Also works on desktop browsers.</li></ul>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Why doesn’t my Twitter/X, YouTube or Instagram link work?</summary><p>Those links open a web page, not a video file, and the sites don’t allow direct downloads. If you have permission to use the video, save it to your device and upload it here.</p></details>
+  <details><summary>Why is the first conversion slow?</summary><p>The converter (about 31 MB) has to download first. Using Wi-Fi helps.</p></details>
+  <details><summary>How do I make a smaller GIF?</summary><p>Use a shorter clip, a width of 320, 10 frames per second and Low or Medium quality.</p></details>
+  <details><summary>Which videos work?</summary><p>MP4, WebM, MOV, MKV, AVI, M4V, OGV and 3GP, up to 500 MB and 60 seconds of GIF. Phones may manage less.</p></details>
 </section>
 </main>
+<footer>Free GIF Maker. Only convert videos you have the right to use.</footer>
 <script src="app.js"></script>
 </body>
 </html>

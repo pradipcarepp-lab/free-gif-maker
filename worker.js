@@ -4,7 +4,18 @@ let core, duration = 1, from = 0, span = 100;
 
 async function load() {
   importScripts(BASE + 'ffmpeg-core.js');
-  const hash = btoa(JSON.stringify({ wasmURL: BASE + 'ffmpeg-core.wasm', workerURL: '' }));
+  const res = await fetch(BASE + 'ffmpeg-core.wasm');
+  if (!res.ok) throw new Error('load');
+  const reader = res.body.getReader(), parts = [];
+  for (let got = 0;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    postMessage({ stage: `Loading the converter… ${(got / 1048576).toFixed(1)} MB of about 31 MB` });
+  }
+  const wasmURL = URL.createObjectURL(new Blob(parts, { type: 'application/wasm' }));
+  const hash = btoa(JSON.stringify({ wasmURL, workerURL: '' }));
   core = await createFFmpegCore({ mainScriptUrlOrBlob: BASE + 'ffmpeg-core.js#' + hash });
   core.setLogger(({ message }) => {
     const m = /pts_time:\s*([\d.]+)/.exec(message); // printed by the showinfo filter

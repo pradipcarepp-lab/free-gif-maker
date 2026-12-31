@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const MB = 1048576, LIMIT = 500 * MB;
 let file, total = 0, ratio = 0, worker, gifURL, videoURL, loading;
 
-function say(text) { $('msg').textContent = text; $('msg').hidden = !text; }
+function say(text) { $('msg').textContent = text; $('msg').hidden = !text; if (text) $('msg').scrollIntoView({ block: 'nearest' }); }
 const round = n => Math.round(n * 10) / 10;
 
 function setFile(f) {
@@ -12,6 +12,7 @@ function setFile(f) {
     return say('That file isn’t a supported video. Try MP4, WebM or MOV.');
   if (!f.size) return say('That file is empty. Choose another video.');
   if (f.size > LIMIT) return say('That video is over 500 MB, too large for a browser. Trim or compress it first.');
+  loading?.abort();
   clearResult();
   file = f; total = ratio = 0;
   URL.revokeObjectURL(videoURL);
@@ -53,7 +54,7 @@ $('load').onclick = async () => {
   try { u = new URL($('url').value.trim()); if (!/^https?:$/.test(u.protocol)) throw 0; }
   catch { return say('Enter a full web address starting with https://'); }
   if (/(^|\.)(youtube\.com|youtu\.be|instagram\.com|facebook\.com|fb\.watch|tiktok\.com|x\.com|twitter\.com|vimeo\.com)$/.test(u.hostname))
-    return say('That site doesn’t allow direct video downloads. If you have permission to use the video, save it to your device, then upload it.');
+    return say('Links from Twitter/X, YouTube, Instagram and similar sites can’t be converted. If you have permission to use the video, save it to your device, then tap Browse Video.');
   loading?.abort();
   const ctl = loading = new AbortController();
   $('load').disabled = true;
@@ -76,7 +77,7 @@ $('load').onclick = async () => {
     const name = u.pathname.split('/').pop() || 'video';
     setFile(new File(parts, name, { type: type.startsWith('video/') ? type : '' }));
   } catch (e) {
-    say(e instanceof TypeError
+    if (e.name !== 'AbortError') say(e instanceof TypeError
       ? 'Couldn’t download it. Either the network failed or the website blocks other sites from reading its videos (CORS). If you have permission, save the video and upload it.'
       : e.message);
   }
