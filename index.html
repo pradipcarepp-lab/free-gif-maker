@@ -11,12 +11,13 @@
 <div class="hero">
 <h1>Turn Your Videos into GIFs – 100% Free.</h1>
 <p>No sign-up. No watermark. Your video stays on your phone.</p>
-<div class="film" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<ul class="pills"><li>⚡ Quick and easy</li><li>🔒 Private</li><li>✨ No watermark</li></ul>
+<div class="demo" aria-hidden="true"><span class="sun"></span><span class="sea"></span><span class="boat">⛵</span><b>GIF</b><em>❤️</em><em>😂</em><em>🎉</em></div>
 </div>
 <main>
 <section id="pick">
   <div id="drop">
-    <p>Drag and drop a video here</p>
+    <div class="icon" aria-hidden="true">🎬</div><p>Drag and drop a video here</p>
     <label class="btn">Browse Video<input id="file" type="file" accept="video/*,.mkv,.avi" class="sr"></label>
     <small>MP4, WebM, MOV, MKV, AVI, M4V, OGV, 3GP. Up to 500 MB.</small>
   </div>
@@ -48,7 +49,8 @@
   <h2>Your GIF is ready</h2>
   <img id="gif" alt="Preview of your GIF">
   <p id="size"></p>
-  <a id="dl" class="btn" download="free-gif-maker.gif">Download GIF</a>
+  <a id="dl" class="btn" download="free-gif-maker.gif">⬇️ Download GIF</a>
+  <button id="share" type="button" hidden>📤 Share GIF</button>
   <button id="again" type="button">Convert Another Video</button>
 </section>
 <section id="help">

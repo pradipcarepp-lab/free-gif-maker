@@ -37,3 +37,31 @@ h2{font-size:1.6rem;line-height:1.2;margin:36px 0 14px}#result h2{margin-top:0}
 .cards b{display:block;font-size:1.1rem}
 details{background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}
 footer{text-align:center;padding:32px 16px;opacity:.75;font-size:.9rem}
+
+/* bright theme */
+body{background:radial-gradient(circle at 0 45%,#ff5c8a22,transparent 40%),radial-gradient(circle at 100% 75%,#5138ee22,transparent 40%),var(--paper)}
+header{background:#24106b}
+.hero{background:linear-gradient(160deg,#24106b,#7b1fa2,#e0367c,#ff8a3d);background-size:100% 180%;animation:sky 9s ease-in-out infinite alternate}
+@keyframes sky{to{background-position:0 100%}}
+h1{text-shadow:0 4px 24px #0006}
+.pills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pills li{background:#0004;border:1px solid #fff6;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.demo{position:relative;width:min(300px,86%);height:170px;margin:24px auto 0;border:6px solid #fff;border-radius:18px;background:linear-gradient(#5138ee,#ff5c8a 65%,#ffc53d);box-shadow:0 18px 40px #0006;transform:rotate(-3deg)}
+.demo span,.demo b,.demo em{position:absolute}
+.sun{width:54px;height:54px;border-radius:50%;background:#ffe27a;left:120px;bottom:40px;box-shadow:0 0 30px #ffe27a;animation:rise 4s ease-in-out infinite alternate}
+.sea{left:0;right:0;bottom:0;height:52px;background:#24106b;border-radius:0 0 11px 11px}
+.boat{font-size:38px;bottom:30px;left:10px;animation:sail 5s ease-in-out infinite alternate}
+.demo b{top:10px;left:10px;background:#fff;color:#24106b;border-radius:6px;padding:0 8px}
+.demo em{right:-14px;bottom:20px;font-size:28px;font-style:normal;animation:float 3s ease-out infinite;opacity:0}
+.demo em:nth-of-type(2){animation-delay:1s;right:8px}.demo em:nth-of-type(3){animation-delay:2s;right:-4px}
+@keyframes rise{to{transform:translateY(-55px)}}
+@keyframes sail{to{left:220px;transform:rotate(8deg)}}
+@keyframes float{20%{opacity:1}to{transform:translateY(-130px);opacity:0}}
+.icon{font-size:3rem;animation:bob 1.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(6deg)}}
+#drop{background:linear-gradient(135deg,#ff5c8a18,#5138ee18)}
+#drop .btn,#go,#dl{background:linear-gradient(90deg,#ffc53d,#ff7aa8);color:#1d1554;box-shadow:0 8px 20px #ff5c8a55}
+h2{text-align:center}
+.cards li:nth-child(2){border-color:var(--pink)}.cards li:nth-child(3){border-color:var(--blue)}
+.cards li{box-shadow:0 8px 22px #1d15541f}
+#result{text-align:center;border:3px solid var(--pink)}

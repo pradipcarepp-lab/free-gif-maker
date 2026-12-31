@@ -128,6 +128,9 @@ $('opts').onsubmit = e => {
       gifURL = URL.createObjectURL(blob);
       $('gif').src = $('dl').href = gifURL;
       $('size').textContent = 'File size: ' + (blob.size < MB ? Math.ceil(blob.size / 1024) + ' KB' : (blob.size / MB).toFixed(2) + ' MB');
+      const shared = new File([blob], 'free-gif-maker.gif', { type: blob.type });
+      $('share').hidden = !navigator.canShare?.({ files: [shared] });
+      $('share').onclick = () => navigator.share({ files: [shared] }).catch(() => {});
       $('result').hidden = false;
       $('result').scrollIntoView();
     }
